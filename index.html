@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RetailOS — Multi-Branch Retail Management</title>
+  <meta name="description" content="RetailOS: billing, branches, workers, role-based permissions and subscriptions for multi-branch retail shops." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- LOGIN -->
+  <section id="login" class="login">
+    <div class="login-card">
+      <div class="brand big"><span class="logo">🛒</span> Retail<b>OS</b></div>
+      <p class="muted">Billing, branches, staff &amp; permissions — in one place.</p>
+      <form id="loginForm">
+        <label>Email<input id="email" type="email" required placeholder="owner@retailos.demo" /></label>
+        <label>Password<input id="password" type="password" required placeholder="••••••••" /></label>
+        <button class="btn primary w100" type="submit">Sign in</button>
+        <p id="loginErr" class="err"></p>
+      </form>
+      <div class="demo">
+        <p class="muted small">Try a demo role:</p>
+        <div class="demo-row">
+          <button class="chip" data-demo="owner">👑 Owner</button>
+          <button class="chip" data-demo="manager">🧑‍💼 Manager</button>
+          <button class="chip" data-demo="cashier">🧾 Cashier</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <div id="app" class="app hidden">
+    <aside class="side">
+      <div class="brand"><span class="logo">🛒</span> Retail<b>OS</b></div>
+      <nav id="nav"></nav>
+      <div class="side-foot">
+        <div id="who" class="who"></div>
+        <button id="logout" class="btn ghost w100">Log out</button>
+      </div>
+    </aside>
+    <main>
+      <header class="top">
+        <button id="menuBtn" class="btn ghost icon" aria-label="Menu">☰</button>
+        <h1 id="pageTitle">Dashboard</h1>
+        <div class="top-right">
+          <select id="branchSel" title="Active branch"></select>
+          <span id="planBadge" class="badge"></span>
+        </div>
+      </header>
+      <div id="view" class="view"></div>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden"><div class="modal-box" id="modalBox"></div></div>
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
